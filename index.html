@@ -1,0 +1,2534 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Consultation MSC — Life Cruise Destiny</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap');
+
+*{margin:0;padding:0;box-sizing:border-box;}
+
+:root {
+  --navy: #0D1F3C;
+  --navy-mid: #162848;
+  --navy-lt: #1E3558;
+  --gold: #C9A84C;
+  --gold-lt: #F0D89A;
+  --gold-pale: #FDF6E3;
+  --white: #FFFFFF;
+  --off: #F4F2EE;
+  --grey: #E8E4DC;
+  --grey-mid: #B8B4AA;
+  --grey-dark: #6A6660;
+  --text: #1A1A2E;
+  --green: #2E7D52;
+  --green-bg: #EAF5EE;
+  --red: #C0392B;
+  --red-bg: #FDECEA;
+  --orange: #D35400;
+  --orange-bg: #FEF0E6;
+  --blue: #1A5276;
+  --blue-bg: #EAF2FB;
+  --shadow: 0 4px 24px rgba(13,31,60,0.10);
+  --shadow-lg: 0 8px 40px rgba(13,31,60,0.16);
+  --r: 10px;
+  --r-sm: 6px;
+  --timer-color: #2E7D52;
+}
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--navy);
+  color: var(--text);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ── HEADER ── */
+header {
+  background: linear-gradient(135deg, var(--navy-mid) 0%, var(--navy) 100%);
+  border-bottom: 2px solid var(--gold);
+  padding: 0 24px;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.header-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.header-logo {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 700;
+  font-size: 18px;
+  color: var(--gold);
+  letter-spacing: 1px;
+}
+
+.header-sub {
+  font-size: 11px;
+  color: var(--grey-mid);
+  letter-spacing: 0.5px;
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Timer */
+#timer-display {
+  font-family: 'DM Mono', monospace;
+  font-size: 22px;
+  font-weight: 500;
+  color: var(--timer-color);
+  letter-spacing: 2px;
+  background: rgba(46,125,82,0.12);
+  padding: 4px 14px;
+  border-radius: 6px;
+  border: 1px solid rgba(46,125,82,0.3);
+  transition: color 0.3s, background 0.3s, border-color 0.3s;
+  cursor: pointer;
+  user-select: none;
+}
+
+#timer-display.warning {
+  color: var(--orange);
+  background: rgba(211,84,0,0.12);
+  border-color: rgba(211,84,0,0.3);
+}
+
+#timer-display.danger {
+  color: var(--red);
+  background: rgba(192,57,43,0.12);
+  border-color: rgba(192,57,43,0.3);
+  animation: pulse-timer 1s infinite;
+}
+
+@keyframes pulse-timer { 0%,100%{opacity:1} 50%{opacity:0.7} }
+
+.btn-timer {
+  background: rgba(201,168,76,0.15);
+  border: 1px solid rgba(201,168,76,0.4);
+  color: var(--gold-lt);
+  padding: 5px 12px;
+  border-radius: 5px;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  font-family: 'DM Sans', sans-serif;
+  transition: all 0.2s;
+}
+.btn-timer:hover { background: rgba(201,168,76,0.25); }
+
+.btn-new-consult {
+  background: var(--gold);
+  border: none;
+  color: var(--navy);
+  padding: 7px 16px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: 'DM Sans', sans-serif;
+  transition: all 0.2s;
+  letter-spacing: 0.3px;
+}
+.btn-new-consult:hover { background: var(--gold-lt); transform: translateY(-1px); }
+
+/* ── LAYOUT ── */
+.app {
+  display: grid;
+  grid-template-columns: 280px 1fr 320px;
+  height: calc(100vh - 56px);
+  overflow: hidden;
+}
+
+/* ── SIDEBAR GAUCHE — Navigation phases ── */
+.sidebar-left {
+  background: var(--navy-mid);
+  border-right: 1px solid rgba(201,168,76,0.2);
+  overflow-y: auto;
+  padding: 16px 0;
+}
+
+.sidebar-left::-webkit-scrollbar { width: 4px; }
+.sidebar-left::-webkit-scrollbar-track { background: transparent; }
+.sidebar-left::-webkit-scrollbar-thumb { background: rgba(201,168,76,0.3); border-radius: 2px; }
+
+.phase-nav {
+  padding: 0 12px;
+  margin-bottom: 4px;
+}
+
+.phase-btn {
+  width: 100%;
+  background: none;
+  border: none;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s;
+  text-align: left;
+}
+
+.phase-btn:hover { background: rgba(255,255,255,0.06); }
+.phase-btn.active { background: rgba(201,168,76,0.15); border-left: 3px solid var(--gold); }
+
+.phase-icon {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  flex-shrink: 0;
+  border: 1.5px solid rgba(255,255,255,0.15);
+}
+
+.phase-btn.active .phase-icon { border-color: var(--gold); background: rgba(201,168,76,0.15); }
+.phase-btn.done .phase-icon { background: rgba(46,125,82,0.2); border-color: var(--green); }
+
+.phase-info { flex: 1; min-width: 0; }
+
+.phase-label {
+  font-size: 9.5px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: var(--grey-mid);
+  margin-bottom: 1px;
+}
+
+.phase-btn.active .phase-label { color: var(--gold); }
+
+.phase-name {
+  font-size: 12.5px;
+  font-weight: 500;
+  color: rgba(255,255,255,0.75);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.phase-btn.active .phase-name { color: var(--white); }
+
+.phase-time {
+  font-size: 10px;
+  color: var(--grey-mid);
+  font-family: 'DM Mono', monospace;
+  background: rgba(255,255,255,0.06);
+  padding: 1px 6px;
+  border-radius: 3px;
+  flex-shrink: 0;
+}
+
+.sidebar-divider {
+  height: 1px;
+  background: rgba(255,255,255,0.07);
+  margin: 8px 16px;
+}
+
+.sidebar-section-title {
+  font-size: 9px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: rgba(255,255,255,0.3);
+  padding: 8px 24px 4px;
+}
+
+/* Alertes rapides sidebar */
+.alert-quick {
+  margin: 0 12px 4px;
+  padding: 8px 10px;
+  border-radius: 6px;
+  border-left: 3px solid var(--red);
+  background: rgba(192,57,43,0.12);
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.alert-quick:hover { background: rgba(192,57,43,0.2); }
+.alert-quick.orange { border-color: var(--orange); background: rgba(211,84,0,0.10); }
+.alert-quick.orange:hover { background: rgba(211,84,0,0.18); }
+
+.alert-quick-title {
+  font-size: 9.5px;
+  font-weight: 600;
+  color: var(--red);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 2px;
+}
+.alert-quick.orange .alert-quick-title { color: var(--orange); }
+
+.alert-quick-text {
+  font-size: 10px;
+  color: rgba(255,255,255,0.65);
+  line-height: 1.4;
+}
+
+/* ── CENTRE — Formulaire principal ── */
+.main {
+  background: var(--off);
+  overflow-y: auto;
+  padding: 20px 24px;
+}
+
+.main::-webkit-scrollbar { width: 6px; }
+.main::-webkit-scrollbar-track { background: var(--grey); }
+.main::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 3px; }
+
+/* Phase sections */
+.phase-section {
+  display: none;
+  animation: fadeIn 0.25s ease;
+}
+.phase-section.active { display: block; }
+
+@keyframes fadeIn { from{opacity:0;transform:translateY(6px)} to{opacity:1;transform:translateY(0)} }
+
+.phase-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+  padding-bottom: 14px;
+  border-bottom: 2px solid var(--gold);
+}
+
+.phase-header-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: var(--navy);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+}
+
+.phase-header-info h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--navy);
+}
+
+.phase-header-info p {
+  font-size: 11.5px;
+  color: var(--grey-dark);
+}
+
+/* Cards */
+.card {
+  background: var(--white);
+  border-radius: var(--r);
+  border: 1px solid var(--grey);
+  margin-bottom: 14px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  background: linear-gradient(135deg, var(--navy) 0%, var(--navy-lt) 100%);
+  border-bottom: 1.5px solid var(--gold);
+}
+
+.card-header-icon { font-size: 14px; }
+
+.card-header h3 {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--white);
+  letter-spacing: 0.3px;
+  flex: 1;
+}
+
+.card-header-badge {
+  font-size: 9px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  padding: 2px 7px;
+  border-radius: 3px;
+  background: rgba(201,168,76,0.25);
+  color: var(--gold-lt);
+}
+
+.card-body { padding: 14px; }
+
+/* Groupes de champs */
+.field-group {
+  display: grid;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.field-group.cols-2 { grid-template-columns: 1fr 1fr; }
+.field-group.cols-3 { grid-template-columns: 1fr 1fr 1fr; }
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.field label {
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--navy);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.field label .required {
+  color: var(--red);
+  margin-left: 2px;
+}
+
+.field label .sub {
+  font-weight: 400;
+  text-transform: none;
+  letter-spacing: 0;
+  color: var(--grey-dark);
+  font-size: 10px;
+}
+
+input[type=text], input[type=email], input[type=tel], select, textarea {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+  color: var(--text);
+  background: var(--white);
+  border: 1.5px solid var(--grey);
+  border-radius: 6px;
+  padding: 8px 10px;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  width: 100%;
+}
+
+input:focus, select:focus, textarea:focus {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(201,168,76,0.15);
+}
+
+textarea { resize: vertical; min-height: 60px; }
+
+select {
+  cursor: pointer;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%236A6660' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+  padding-right: 28px;
+}
+
+/* Checkboxes stylisées */
+.check-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.check-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  background: var(--off);
+  border: 1.5px solid var(--grey);
+  border-radius: 5px;
+  cursor: pointer;
+  transition: all 0.15s;
+  font-size: 12px;
+  color: var(--text);
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.check-item:hover { border-color: var(--gold); background: var(--gold-pale); }
+.check-item.checked { background: rgba(13,31,60,0.07); border-color: var(--navy); color: var(--navy); font-weight: 500; }
+
+.check-item input[type=checkbox] { display: none; }
+
+.check-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 3px;
+  border: 1.5px solid var(--grey-mid);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: all 0.15s;
+}
+
+.check-item.checked .check-dot {
+  background: var(--navy);
+  border-color: var(--navy);
+}
+
+.check-item.checked .check-dot::after {
+  content: '✓';
+  font-size: 9px;
+  color: var(--gold);
+  font-weight: 700;
+}
+
+/* Alertes inline */
+.alert-inline {
+  display: flex;
+  gap: 8px;
+  padding: 9px 12px;
+  border-radius: 7px;
+  margin-bottom: 10px;
+  border-left: 3px solid;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.alert-inline.red { background: var(--red-bg); border-color: var(--red); color: #6B1A14; }
+.alert-inline.orange { background: var(--orange-bg); border-color: var(--orange); color: #6B3A00; }
+.alert-inline.green { background: var(--green-bg); border-color: var(--green); color: #1A4A30; }
+.alert-inline.blue { background: var(--blue-bg); border-color: var(--blue); color: #0E2F4A; }
+.alert-inline.gold { background: var(--gold-pale); border-color: var(--gold); color: #5A4500; }
+
+.alert-inline b { display: block; margin-bottom: 2px; font-weight: 600; }
+
+/* Budget calculator */
+.budget-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.budget-item {
+  background: var(--off);
+  border: 1px solid var(--grey);
+  border-radius: 6px;
+  padding: 8px 10px;
+}
+
+.budget-item label {
+  display: block;
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  color: var(--grey-dark);
+  margin-bottom: 4px;
+}
+
+.budget-item input {
+  border: none;
+  background: transparent;
+  font-family: 'DM Mono', monospace;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--navy);
+  padding: 0;
+  width: 100%;
+}
+
+.budget-item input:focus { box-shadow: none; border: none; }
+.budget-item input::placeholder { color: var(--grey-mid); font-size: 14px; }
+
+.budget-total {
+  grid-column: 1 / -1;
+  background: var(--navy);
+  border-color: var(--gold);
+  border-width: 2px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.budget-total label { color: var(--gold-lt) !important; font-size: 11px !important; }
+.budget-total-value {
+  font-family: 'DM Mono', monospace;
+  font-size: 20px;
+  font-weight: 500;
+  color: var(--gold);
+}
+
+/* Recommandation decision */
+.decision-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 5px;
+  font-size: 11px;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+.decision-badge.green { background: var(--green-bg); color: var(--green); border: 1px solid rgba(46,125,82,0.3); }
+.decision-badge.red { background: var(--red-bg); color: var(--red); border: 1px solid rgba(192,57,43,0.3); }
+.decision-badge.orange { background: var(--orange-bg); color: var(--orange); border: 1px solid rgba(211,84,0,0.3); }
+
+/* Check-list finale */
+.checklist-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 9px 10px;
+  border-radius: 6px;
+  background: var(--off);
+  border: 1px solid var(--grey);
+  margin-bottom: 5px;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.checklist-item:hover { background: var(--gold-pale); border-color: var(--gold); }
+
+.checklist-item.done {
+  background: var(--green-bg);
+  border-color: rgba(46,125,82,0.3);
+  opacity: 0.8;
+}
+
+.checklist-checkbox {
+  width: 18px;
+  height: 18px;
+  border-radius: 4px;
+  border: 2px solid var(--grey-mid);
+  flex-shrink: 0;
+  margin-top: 1px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s;
+}
+
+.checklist-item.done .checklist-checkbox {
+  background: var(--green);
+  border-color: var(--green);
+}
+
+.checklist-item.done .checklist-checkbox::after {
+  content: '✓';
+  font-size: 11px;
+  color: white;
+  font-weight: 700;
+}
+
+.checklist-text { font-size: 12px; line-height: 1.5; }
+.checklist-cat {
+  font-size: 9px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--grey-dark);
+  margin-bottom: 1px;
+}
+
+.checklist-item.done .checklist-text { text-decoration: line-through; color: var(--grey-dark); }
+
+/* Nav bas de page */
+.phase-nav-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 0;
+  border-top: 1px solid var(--grey);
+  margin-top: 8px;
+}
+
+.btn-prev, .btn-next {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 18px;
+  border-radius: 7px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-family: 'DM Sans', sans-serif;
+  border: 1.5px solid;
+}
+
+.btn-prev {
+  background: var(--white);
+  border-color: var(--grey);
+  color: var(--grey-dark);
+}
+.btn-prev:hover { border-color: var(--navy); color: var(--navy); }
+
+.btn-next {
+  background: var(--navy);
+  border-color: var(--navy);
+  color: var(--white);
+}
+.btn-next:hover { background: var(--navy-lt); transform: translateY(-1px); }
+
+.btn-next.gold {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: var(--navy);
+}
+.btn-next.gold:hover { background: var(--gold-lt); }
+
+/* ── SIDEBAR DROITE — Export + historique ── */
+.sidebar-right {
+  background: var(--white);
+  border-left: 1px solid var(--grey);
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+}
+
+.sidebar-right::-webkit-scrollbar { width: 4px; }
+.sidebar-right::-webkit-scrollbar-track { background: transparent; }
+.sidebar-right::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 2px; }
+
+.sr-section {
+  border-bottom: 1px solid var(--grey);
+  padding: 14px 16px;
+}
+
+.sr-title {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: var(--grey-dark);
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* Zone export */
+#export-output {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  line-height: 1.7;
+  color: var(--text);
+  background: var(--off);
+  border: 1px solid var(--grey);
+  border-radius: 6px;
+  padding: 10px;
+  min-height: 120px;
+  max-height: 300px;
+  overflow-y: auto;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.btn-copy {
+  width: 100%;
+  margin-top: 8px;
+  padding: 9px;
+  background: var(--navy);
+  color: var(--gold);
+  border: none;
+  border-radius: 7px;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: 'DM Sans', sans-serif;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  letter-spacing: 0.3px;
+}
+
+.btn-copy:hover { background: var(--navy-lt); }
+.btn-copy.copied { background: var(--green); color: var(--white); }
+
+/* Historique */
+.history-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 8px;
+  border-radius: 6px;
+  border: 1px solid var(--grey);
+  margin-bottom: 6px;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.history-item:hover { background: var(--gold-pale); border-color: var(--gold); }
+
+.history-item.active-history { background: rgba(13,31,60,0.06); border-color: var(--navy); }
+
+.history-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--gold);
+  flex-shrink: 0;
+  margin-top: 5px;
+}
+
+.history-info { flex: 1; min-width: 0; }
+
+.history-name {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--navy);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.history-date {
+  font-size: 10px;
+  color: var(--grey-dark);
+  font-family: 'DM Mono', monospace;
+}
+
+.history-del {
+  background: none;
+  border: none;
+  color: var(--grey-mid);
+  cursor: pointer;
+  padding: 2px;
+  border-radius: 3px;
+  font-size: 14px;
+  line-height: 1;
+  transition: color 0.15s;
+}
+.history-del:hover { color: var(--red); }
+
+.empty-history {
+  font-size: 11.5px;
+  color: var(--grey-mid);
+  text-align: center;
+  padding: 20px 0;
+  font-style: italic;
+}
+
+/* ── MODAL ALERT (règle cabine) ── */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(6,14,30,0.7);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  backdrop-filter: blur(3px);
+}
+
+.modal-overlay.open { display: flex; }
+
+.modal {
+  background: var(--white);
+  border-radius: 12px;
+  border: 2px solid var(--red);
+  padding: 24px;
+  max-width: 420px;
+  width: 90%;
+  animation: modalIn 0.25s ease;
+}
+
+.modal.orange-modal { border-color: var(--orange); }
+
+@keyframes modalIn { from{opacity:0;transform:scale(0.92)} to{opacity:1;transform:scale(1)} }
+
+.modal-icon { font-size: 36px; text-align: center; margin-bottom: 10px; }
+.modal-title { font-family: 'Cormorant Garamond', serif; font-size: 20px; font-weight: 700; color: var(--red); text-align: center; margin-bottom: 6px; }
+.modal.orange-modal .modal-title { color: var(--orange); }
+.modal-text { font-size: 13px; line-height: 1.6; color: var(--text); text-align: center; margin-bottom: 16px; }
+.modal-close {
+  width: 100%;
+  padding: 10px;
+  background: var(--navy);
+  color: var(--white);
+  border: none;
+  border-radius: 7px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: 'DM Sans', sans-serif;
+}
+.modal-close:hover { background: var(--navy-lt); }
+
+/* Notification toast */
+.toast {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  background: var(--navy);
+  color: var(--white);
+  padding: 10px 18px;
+  border-radius: 8px;
+  border-left: 4px solid var(--gold);
+  font-size: 13px;
+  font-weight: 500;
+  transform: translateY(80px);
+  opacity: 0;
+  transition: all 0.3s ease;
+  z-index: 999;
+  pointer-events: none;
+}
+.toast.show { transform: translateY(0); opacity: 1; }
+
+/* Progress bar phases */
+.progress-bar {
+  display: flex;
+  gap: 4px;
+  padding: 0 16px;
+  margin-bottom: 8px;
+}
+.progress-step {
+  flex: 1;
+  height: 3px;
+  border-radius: 2px;
+  background: rgba(255,255,255,0.1);
+  transition: background 0.3s;
+}
+.progress-step.done { background: rgba(46,125,82,0.6); }
+.progress-step.active { background: var(--gold); }
+
+/* Responsive labels */
+@media (max-width: 1200px) {
+  .app { grid-template-columns: 240px 1fr 280px; }
+}
+
+/* Score de confiance */
+.confidence-score {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  background: var(--gold-pale);
+  border: 1px solid rgba(201,168,76,0.4);
+  border-radius: 8px;
+  margin-bottom: 10px;
+}
+
+.confidence-label {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--navy);
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+}
+
+.confidence-dots {
+  display: flex;
+  gap: 4px;
+  flex: 1;
+}
+
+.confidence-dot {
+  width: 20px;
+  height: 8px;
+  border-radius: 4px;
+  background: var(--grey);
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.confidence-dot.filled { background: var(--gold); }
+.confidence-dot:hover { background: var(--gold-lt); }
+
+.confidence-value {
+  font-family: 'DM Mono', monospace;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--gold);
+  width: 24px;
+  text-align: right;
+}
+
+/* Notes rapides flottantes */
+.quick-note-btn {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--navy);
+  color: var(--gold);
+  border: 1.5px solid var(--gold);
+  padding: 8px 20px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: 'DM Sans', sans-serif;
+  box-shadow: var(--shadow-lg);
+  transition: all 0.2s;
+  z-index: 90;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.quick-note-btn:hover { background: var(--navy-lt); transform: translateX(-50%) translateY(-2px); }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="header-brand">
+    <div>
+      <div class="header-logo">MSC · Consultation</div>
+      <div class="header-sub">Life Cruise Destiny — Cyrille Déliot</div>
+    </div>
+  </div>
+  <div class="header-right">
+    <div id="timer-phase-label" style="font-size:11px;color:var(--grey-mid);font-style:italic;"></div>
+    <div id="timer-display" title="Clic pour démarrer/arrêter" onclick="toggleTimer()">00:00</div>
+    <button class="btn-timer" onclick="resetTimer()">Réinitialiser</button>
+    <button class="btn-new-consult" onclick="newConsultation()">+ Nouvelle</button>
+  </div>
+</header>
+
+<!-- APP LAYOUT -->
+<div class="app">
+
+  <!-- SIDEBAR GAUCHE -->
+  <div class="sidebar-left">
+    <div class="progress-bar">
+      <div class="progress-step" id="ps0"></div>
+      <div class="progress-step" id="ps1"></div>
+      <div class="progress-step" id="ps2"></div>
+      <div class="progress-step" id="ps3"></div>
+      <div class="progress-step" id="ps4"></div>
+    </div>
+
+    <div class="phase-nav">
+      <button class="phase-btn active" id="nav0" onclick="goPhase(0)">
+        <div class="phase-icon">🤝</div>
+        <div class="phase-info">
+          <div class="phase-label">Phase 1</div>
+          <div class="phase-name">Accueil & Profil</div>
+        </div>
+        <div class="phase-time">0–5'</div>
+      </button>
+    </div>
+
+    <div class="phase-nav">
+      <button class="phase-btn" id="nav1" onclick="goPhase(1)">
+        <div class="phase-icon">🔍</div>
+        <div class="phase-info">
+          <div class="phase-label">Phase 2</div>
+          <div class="phase-name">Diagnostic</div>
+        </div>
+        <div class="phase-time">5–20'</div>
+      </button>
+    </div>
+
+    <div class="phase-nav">
+      <button class="phase-btn" id="nav2" onclick="goPhase(2)">
+        <div class="phase-icon">🚢</div>
+        <div class="phase-info">
+          <div class="phase-label">Phase 3</div>
+          <div class="phase-name">Recommandation</div>
+        </div>
+        <div class="phase-time">20–40'</div>
+      </button>
+    </div>
+
+    <div class="phase-nav">
+      <button class="phase-btn" id="nav3" onclick="goPhase(3)">
+        <div class="phase-icon">✅</div>
+        <div class="phase-info">
+          <div class="phase-label">Phase 4</div>
+          <div class="phase-name">Plan d'action</div>
+        </div>
+        <div class="phase-time">40–50'</div>
+      </button>
+    </div>
+
+    <div class="phase-nav">
+      <button class="phase-btn" id="nav4" onclick="goPhase(4)">
+        <div class="phase-icon">📋</div>
+        <div class="phase-info">
+          <div class="phase-label">Phase 5</div>
+          <div class="phase-name">Clôture & Export</div>
+        </div>
+        <div class="phase-time">50–60'</div>
+      </button>
+    </div>
+
+    <div class="sidebar-divider"></div>
+    <div class="sidebar-section-title">⚠️ Alertes Rapides</div>
+
+    <div class="alert-quick" onclick="showModal('mal-mer')">
+      <div class="alert-quick-title">🌊 Mal de mer</div>
+      <div class="alert-quick-text">JAMAIS cabine intérieure — voir règles</div>
+    </div>
+
+    <div class="alert-quick" onclick="showModal('claustro')">
+      <div class="alert-quick-title">😰 Claustrophobie</div>
+      <div class="alert-quick-text">Hublot ou balcon obligatoire</div>
+    </div>
+
+    <div class="alert-quick orange" onclick="showModal('forfait')">
+      <div class="alert-quick-title orange">🍹 Forfait boissons</div>
+      <div class="alert-quick-text">Calculer seuil rentabilité d'abord</div>
+    </div>
+
+    <div class="alert-quick orange" onclick="showModal('voyagers')">
+      <div class="alert-quick-title orange">💎 Voyagers Club</div>
+      <div class="alert-quick-text">S'inscrire AVANT réservation</div>
+    </div>
+  </div>
+
+  <!-- ZONE PRINCIPALE -->
+  <div class="main">
+
+    <!-- ═══ PHASE 0 : ACCUEIL & PROFIL ═══ -->
+    <div class="phase-section active" id="phase0">
+      <div class="phase-header">
+        <div class="phase-header-icon">🤝</div>
+        <div class="phase-header-info">
+          <h2>Accueil & Profil Client</h2>
+          <p>Identité, contexte, niveau d'expérience</p>
+        </div>
+      </div>
+
+      <div class="alert-inline gold">
+        <span>💡 <b>Phrase d'ouverture :</b> "Bonjour [prénom], merci d'avoir réservé. Mon objectif aujourd'hui c'est qu'à la fin de l'appel, vous sachiez exactement quelle croisière réserver. Il n'y a pas de question bête."</span>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <span class="card-header-icon">👤</span>
+          <h3>Informations Client</h3>
+        </div>
+        <div class="card-body">
+          <div class="field-group cols-2">
+            <div class="field">
+              <label>Prénom <span class="required">*</span></label>
+              <input type="text" id="f_prenom" placeholder="Sophie" oninput="autoSave()">
+            </div>
+            <div class="field">
+              <label>Date de consultation</label>
+              <input type="text" id="f_date" placeholder="07/03/2026" oninput="autoSave()">
+            </div>
+          </div>
+          <div class="field-group cols-2">
+            <div class="field">
+              <label>Email <span class="sub">(pour la fiche récap)</span></label>
+              <input type="email" id="f_email" placeholder="client@email.com" oninput="autoSave()">
+            </div>
+            <div class="field">
+              <label>Téléphone</label>
+              <input type="tel" id="f_tel" placeholder="+33 6 ..." oninput="autoSave()">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <span class="card-header-icon">👥</span>
+          <h3>Composition du groupe</h3>
+        </div>
+        <div class="card-body">
+          <div class="field-group cols-2">
+            <div class="field">
+              <label>Type de groupe</label>
+              <select id="f_groupe" onchange="autoSave()">
+                <option value="">— Sélectionner —</option>
+                <option>Seul(e)</option>
+                <option>Couple</option>
+                <option>Famille avec enfants</option>
+                <option>Groupe d'amis</option>
+                <option>Autre</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Nombre de personnes</label>
+              <input type="text" id="f_nb_pers" placeholder="2" oninput="autoSave()">
+            </div>
+          </div>
+          <div class="field">
+            <label>Précisions <span class="sub">(âges enfants, détails groupe...)</span></label>
+            <input type="text" id="f_groupe_detail" placeholder="Enfants 8 et 12 ans..." oninput="autoSave()">
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <span class="card-header-icon">🎯</span>
+          <h3>Expérience & Voyagers Club</h3>
+        </div>
+        <div class="card-body">
+          <div class="field-group cols-2">
+            <div class="field">
+              <label>Expérience croisière</label>
+              <select id="f_experience" onchange="autoSave()">
+                <option value="">— Sélectionner —</option>
+                <option>Aucune — première croisière absolue</option>
+                <option>1-2 croisières (pas MSC)</option>
+                <option>A déjà navigué avec MSC</option>
+                <option>Croisiériste expérimenté(e)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Voyagers Club MSC</label>
+              <select id="f_voyagers" onchange="checkVoyagers()">
+                <option value="">— Statut ? —</option>
+                <option>Non inscrit(e)</option>
+                <option>Classic</option>
+                <option>Silver</option>
+                <option>Gold</option>
+                <option>Gold Plus</option>
+                <option>Diamond</option>
+                <option>Blue Diamond</option>
+              </select>
+            </div>
+          </div>
+          <div id="voyagers-alert" style="display:none" class="alert-inline orange" style="margin-top:8px;">
+            ⚠️ <span><b>Action immédiate :</b> S'inscrire au Voyagers Club AVANT la réservation — les points de cette croisière seraient perdus.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="phase-nav-bottom">
+        <div></div>
+        <button class="btn-next" onclick="goPhase(1)">Passer au Diagnostic →</button>
+      </div>
+    </div>
+
+    <!-- ═══ PHASE 1 : DIAGNOSTIC ═══ -->
+    <div class="phase-section" id="phase1">
+      <div class="phase-header">
+        <div class="phase-header-icon">🔍</div>
+        <div class="phase-header-info">
+          <h2>Diagnostic</h2>
+          <p>Les 8 questions clés — écouter attentivement</p>
+        </div>
+      </div>
+
+      <div class="alert-inline blue">
+        💡 <span>Ne pas interrompre. Prendre des notes. Laisser les silences. C'est ici que tout se joue.</span>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <span class="card-header-icon">🗺️</span>
+          <h3>Projet de croisière</h3>
+        </div>
+        <div class="card-body">
+          <div class="field-group cols-2">
+            <div class="field">
+              <label>Destination souhaitée</label>
+              <select id="f_destination" onchange="autoSave()">
+                <option value="">— Région —</option>
+                <option>Méditerranée Ouest</option>
+                <option>Méditerranée Est</option>
+                <option>Europe du Nord / Fjords</option>
+                <option>Caraïbes</option>
+                <option>Afrique / Océan Indien</option>
+                <option>Open — pas de préférence</option>
+                <option>Autre</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Période envisagée</label>
+              <select id="f_periode" onchange="checkPeriode()">
+                <option value="">— Période —</option>
+                <option>Janvier–Février</option>
+                <option>Mars–Avril–Mai</option>
+                <option>Juin</option>
+                <option>Juillet–Août</option>
+                <option>Septembre</option>
+                <option>Octobre–Novembre</option>
+                <option>Décembre</option>
+                <option>Flexible</option>
+              </select>
+            </div>
+          </div>
+          <div id="periode-alert" style="display:none" class="alert-inline orange">
+            ⚠️ <span><b>Juillet-Août :</b> Prix +30 à +50% vs reste de l'année. Ports très chargés. Si le budget est un critère, suggérer juin ou septembre.</span>
+          </div>
+          <div class="field-group cols-2">
+            <div class="field">
+              <label>Durée souhaitée</label>
+              <select id="f_duree" onchange="autoSave()">
+                <option value="">— Durée —</option>
+                <option>Court séjour (3–5 nuits)</option>
+                <option>Semaine classique (7 nuits)</option>
+                <option>Long séjour (10–14 nuits)</option>
+                <option>Pas de préférence</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Budget global estimé</label>
+              <input type="text" id="f_budget_global" placeholder="ex : 1800 € pour 2" oninput="autoSave()">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <span class="card-header-icon">⭐</span>
+          <h3>Priorités & Freins</h3>
+          <span class="card-header-badge">Question en or</span>
+        </div>
+        <div class="card-body">
+          <div class="field">
+            <label>Ce qui attire le plus</label>
+            <div class="check-group" id="cg_priorites">
+              <div class="check-item" onclick="toggleCheck(this)"><div class="check-dot"></div>Confort cabine</div>
+              <div class="check-item" onclick="toggleCheck(this)"><div class="check-dot"></div>Gastronomie</div>
+              <div class="check-item" onclick="toggleCheck(this)"><div class="check-dot"></div>Escales / Découverte</div>
+              <div class="check-item" onclick="toggleCheck(this)"><div class="check-dot"></div>Rapport qualité-prix</div>
+              <div class="check-item" onclick="toggleCheck(this)"><div class="check-dot"></div>Détente / Piscine / Spa</div>
+              <div class="check-item" onclick="toggleCheck(this)"><div class="check-dot"></div>Activités enfants</div>
+              <div class="check-item" onclick="toggleCheck(this)"><div class="check-dot"></div>Animations / Spectacles</div>
+              <div class="check-item" onclick="toggleCheck(this)"><div class="check-dot"></div>Qualité du service</div>
+            </div>
+          </div>
+          <div style="height:10px"></div>
+          <div class="field">
+            <label>Freins / Inquiétudes <span class="sub">— déclenche alertes automatiques</span></label>
+            <div class="check-group" id="cg_freins">
+              <div class="check-item" data-val="maldemer" onclick="toggleCheck(this);checkFreins()"><div class="check-dot"></div>Mal de mer</div>
+              <div class="check-item" data-val="claustro" onclick="toggleCheck(this);checkFreins()"><div class="check-dot"></div>Claustrophobie</div>
+              <div class="check-item" onclick="toggleCheck(this);autoSave()"><div class="check-dot"></div>Budget / Extras imprévus</div>
+              <div class="check-item" onclick="toggleCheck(this);autoSave()"><div class="check-dot"></div>S'ennuyer à bord</div>
+              <div class="check-item" onclick="toggleCheck(this);autoSave()"><div class="check-dot"></div>Foules / Organisation</div>
+              <div class="check-item" onclick="toggleCheck(this);autoSave()"><div class="check-dot"></div>Formalités admin</div>
+              <div class="check-item" onclick="toggleCheck(this);autoSave()"><div class="check-dot"></div>Alimentation / Allergies</div>
+              <div class="check-item" onclick="toggleCheck(this);autoSave()"><div class="check-dot"></div>Mobilité réduite</div>
+            </div>
+          </div>
+          <div id="frein-alerts" style="margin-top:8px"></div>
+          <div style="height:8px"></div>
+          <div class="field">
+            <label>Notes libres diagnostic <span class="sub">(rêves, contraintes, détails importants)</span></label>
+            <textarea id="f_notes_diag" rows="3" placeholder="Ce que le client a dit de remarquable..." oninput="autoSave()"></textarea>
+          </div>
+        </div>
+      </div>
+
+      <div class="phase-nav-bottom">
+        <button class="btn-prev" onclick="goPhase(0)">← Retour</button>
+        <button class="btn-next" onclick="goPhase(2)">Passer à la Recommandation →</button>
+      </div>
+    </div>
+
+    <!-- ═══ PHASE 2 : RECOMMANDATION ═══ -->
+    <div class="phase-section" id="phase2">
+      <div class="phase-header">
+        <div class="phase-header-icon">🚢</div>
+        <div class="phase-header-info">
+          <h2>Recommandation</h2>
+          <p>Navire, itinéraire, cabine — justifier chaque choix</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <span class="card-header-icon">⚓</span>
+          <h3>Navire & Itinéraire</h3>
+        </div>
+        <div class="card-body">
+          <div class="field-group cols-2">
+            <div class="field">
+              <label>Navire recommandé</label>
+              <select id="f_navire" onchange="autoSave()">
+                <option value="">— Choisir —</option>
+                <optgroup label="Petits navires (1900-2100 pass.)">
+                  <option>MSC Armonia</option>
+                  <option>MSC Sinfonia</option>
+                  <option>MSC Opera</option>
+                  <option>MSC Lirica</option>
+                </optgroup>
+                <optgroup label="Classe Musica (2500 pass.) ★ 1re fois">
+                  <option>MSC Musica</option>
+                  <option>MSC Orchestra</option>
+                  <option>MSC Poesia</option>
+                </optgroup>
+                <optgroup label="Classe Fantasia (3200 pass.)">
+                  <option>MSC Fantasia</option>
+                  <option>MSC Splendida</option>
+                  <option>MSC Divina</option>
+                  <option>MSC Preziosa</option>
+                </optgroup>
+                <optgroup label="Grands navires (4500-5000 pass.)">
+                  <option>MSC Meraviglia</option>
+                  <option>MSC Bellissima</option>
+                  <option>MSC Grandiosa</option>
+                  <option>MSC Virtuosa</option>
+                  <option>MSC Seashore</option>
+                  <option>MSC Seascape</option>
+                </optgroup>
+                <optgroup label="Ultra-modernes (5000+ pass.)">
+                  <option>MSC World Europa</option>
+                  <option>MSC World America</option>
+                  <option>MSC Euribia</option>
+                </optgroup>
+              </select>
+            </div>
+            <div class="field">
+              <label>Port d'embarquement</label>
+              <select id="f_port_emb" onchange="autoSave()">
+                <option value="">— Port —</option>
+                <option>Venise</option>
+                <option>Bari</option>
+                <option>Gênes</option>
+                <option>Civitavecchia (Rome)</option>
+                <option>Naples</option>
+                <option>Marseille</option>
+                <option>Barcelone</option>
+                <option>Le Pirée (Athènes)</option>
+                <option>Hambourg</option>
+                <option>Copenhague</option>
+                <option>Miami</option>
+                <option>Autre</option>
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label>Itinéraire / Escales prévues</label>
+            <input type="text" id="f_itineraire" placeholder="Venise → Bari → Katakolon → Athènes → Héraklion → Dubrovnik → Venise" oninput="autoSave()">
+          </div>
+          <div class="field-group cols-2">
+            <div class="field">
+              <label>Dates recommandées</label>
+              <input type="text" id="f_dates" placeholder="26 sept – 3 oct 2026" oninput="autoSave()">
+            </div>
+            <div class="field">
+              <label>Navire alternatif</label>
+              <input type="text" id="f_navire_alt" placeholder="Si complet..." oninput="autoSave()">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <span class="card-header-icon">🛏️</span>
+          <h3>Cabine Recommandée</h3>
+          <span class="card-header-badge" id="cabine-alert-badge" style="display:none;background:rgba(192,57,43,0.3);color:#FF8888;">⚠️ Alertes actives</span>
+        </div>
+        <div class="card-body">
+          <div id="cabine-rules-alert" style="display:none"></div>
+          <div class="field-group cols-2">
+            <div class="field">
+              <label>Catégorie</label>
+              <select id="f_cabine_cat" onchange="checkCabine()">
+                <option value="">— Type —</option>
+                <option>Intérieure</option>
+                <option>Extérieure hublot</option>
+                <option>Balcon</option>
+                <option>Suite</option>
+                <option>Yacht Club</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Pont recommandé</label>
+              <select id="f_cabine_pont" onchange="autoSave()">
+                <option value="">— Pont —</option>
+                <option>Pont 3</option>
+                <option>Pont 4</option>
+                <option>Pont 5 ★</option>
+                <option>Pont 6 ★</option>
+                <option>Pont 7 ★</option>
+                <option>Pont 8 ★</option>
+                <option>Pont 9</option>
+                <option>Pont 10+</option>
+              </select>
+            </div>
+          </div>
+          <div class="field-group cols-2">
+            <div class="field">
+              <label>Position sur le navire</label>
+              <select id="f_cabine_pos" onchange="autoSave()">
+                <option value="">— Position —</option>
+                <option>Milieu navire ★★★</option>
+                <option>Avant-milieu</option>
+                <option>Arrière-milieu</option>
+                <option>Avant (proue)</option>
+                <option>Arrière (poupe)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Vue</label>
+              <select id="f_cabine_vue" onchange="autoSave()">
+                <option value="">— Vue —</option>
+                <option>Pas de vue (intérieure)</option>
+                <option>Hublot fixe</option>
+                <option>Balcon / mer dégagée</option>
+                <option>Balcon / vue obstruée</option>
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label>Justification du choix</label>
+            <textarea id="f_cabine_justif" rows="2" placeholder="Raison principale du choix pour ce client..." oninput="autoSave()"></textarea>
+          </div>
+          <div class="field">
+            <label>Ce qu'il faut éviter</label>
+            <input type="text" id="f_cabine_eviter" placeholder="Ponts avant/arrière, face ascenseurs..." oninput="autoSave()">
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <span class="card-header-icon">🗺️</span>
+          <h3>Excursions par escale</h3>
+        </div>
+        <div class="card-body" id="excursions-container">
+          <div class="alert-inline blue" style="margin-bottom:10px">
+            💡 Pour chaque escale : décider MSC ou indépendant selon accessibilité + profil client
+          </div>
+          <!-- Escales dynamiques -->
+          <div id="escales-list"></div>
+          <button onclick="addEscale()" style="background:none;border:1.5px dashed var(--grey);color:var(--grey-dark);padding:7px 14px;border-radius:6px;font-size:12px;cursor:pointer;width:100%;font-family:'DM Sans',sans-serif;transition:all 0.2s" onmouseover="this.style.borderColor='var(--gold)';this.style.color='var(--gold)'" onmouseout="this.style.borderColor='var(--grey)';this.style.color='var(--grey-dark)'">
+            + Ajouter une escale
+          </button>
+        </div>
+      </div>
+
+      <div class="phase-nav-bottom">
+        <button class="btn-prev" onclick="goPhase(1)">← Diagnostic</button>
+        <button class="btn-next" onclick="goPhase(3)">Plan d'action →</button>
+      </div>
+    </div>
+
+    <!-- ═══ PHASE 3 : PLAN D'ACTION ═══ -->
+    <div class="phase-section" id="phase3">
+      <div class="phase-header">
+        <div class="phase-header-icon">✅</div>
+        <div class="phase-header-info">
+          <h2>Plan d'Action</h2>
+          <p>Ce que le client doit faire — dans l'ordre</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <span class="card-header-icon">💳</span>
+          <h3>Budget détaillé</h3>
+        </div>
+        <div class="card-body">
+          <div class="budget-grid">
+            <div class="budget-item">
+              <label>Billet / cabine (€/pers)</label>
+              <input type="number" id="b_billet" placeholder="480" oninput="calcBudget()">
+            </div>
+            <div class="budget-item">
+              <label>Forfait boissons ?</label>
+              <select id="b_boissons" style="border:none;background:transparent;font-size:13px;padding:0;font-family:'DM Sans',sans-serif;color:var(--navy)" onchange="calcBudget();checkForfaitBoissons()">
+                <option value="0">Non (recommandé si <2 conso/j)</option>
+                <option value="35">Easy (~35 €/nuit)</option>
+                <option value="50">Premium (~50 €/nuit)</option>
+              </select>
+            </div>
+            <div class="budget-item">
+              <label>Wi-Fi (€ total séjour)</label>
+              <input type="number" id="b_wifi" placeholder="35" oninput="calcBudget()">
+            </div>
+            <div class="budget-item">
+              <label>Pourboires (~12 €/pers/nuit)</label>
+              <input type="number" id="b_pourboires" placeholder="84" oninput="calcBudget()">
+            </div>
+            <div class="budget-item">
+              <label>Excursions (€ total)</label>
+              <input type="number" id="b_excursions" placeholder="150" oninput="calcBudget()">
+            </div>
+            <div class="budget-item">
+              <label>Restaurants spécialisés</label>
+              <input type="number" id="b_restau" placeholder="60" oninput="calcBudget()">
+            </div>
+            <div class="budget-item">
+              <label>Spa / Activités</label>
+              <input type="number" id="b_spa" placeholder="50" oninput="calcBudget()">
+            </div>
+            <div class="budget-item">
+              <label>Souvenirs / Divers</label>
+              <input type="number" id="b_divers" placeholder="80" oninput="calcBudget()">
+            </div>
+            <div class="budget-item budget-total">
+              <div>
+                <label>TOTAL estimé / personne</label>
+              </div>
+              <div class="budget-total-value" id="budget-total-pp">— €</div>
+            </div>
+            <div class="budget-item" style="background:rgba(201,168,76,0.08);border:1px solid rgba(201,168,76,0.3)">
+              <label style="color:var(--navy)">Nb de personnes</label>
+              <input type="number" id="b_nb_pers" placeholder="2" value="2" oninput="calcBudget()" style="color:var(--navy)">
+            </div>
+          </div>
+          <div id="forfait-alert" style="display:none;margin-top:8px" class="alert-inline orange">
+            🍹 <span><b>Forfait boissons sélectionné :</b> Vérifiez que le client consomme bien 3-4 boissons/jour minimum pour rentabiliser ce choix.</span>
+          </div>
+          <div style="margin-top:10px;padding:10px 12px;background:var(--navy);border-radius:8px;display:flex;justify-content:space-between;align-items:center">
+            <span style="color:var(--gold-lt);font-size:12px;font-weight:600">TOTAL GROUPE ESTIMÉ</span>
+            <span style="font-family:'DM Mono',monospace;font-size:22px;font-weight:600;color:var(--gold)" id="budget-total-groupe">— €</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <span class="card-header-icon">📋</span>
+          <h3>Actions à donner au client</h3>
+        </div>
+        <div class="card-body">
+          <div id="actions-list">
+            <!-- Actions pré-remplies -->
+          </div>
+          <button onclick="addAction()" style="background:none;border:1.5px dashed var(--grey);color:var(--grey-dark);padding:7px 14px;border-radius:6px;font-size:12px;cursor:pointer;width:100%;margin-top:6px;font-family:'DM Sans',sans-serif;transition:all 0.2s" onmouseover="this.style.borderColor='var(--gold)';this.style.color='var(--gold)'" onmouseout="this.style.borderColor='var(--grey)';this.style.color='var(--grey-dark)'">
+            + Ajouter une action
+          </button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <span class="card-header-icon">💎</span>
+          <h3>Voyagers Club MSC</h3>
+        </div>
+        <div class="card-body">
+          <div class="field-group cols-2">
+            <div class="field">
+              <label>Statut accessible après cette croisière</label>
+              <select id="f_vc_statut_apres" onchange="autoSave()">
+                <option value="">— Sélectionner —</option>
+                <option>Classic (si première croisière)</option>
+                <option>Silver (2e croisière sous 3 ans)</option>
+                <option>Gold</option>
+                <option>Gold Plus</option>
+                <option>Diamond</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Points estimés pour cette croisière</label>
+              <input type="text" id="f_vc_points" placeholder="~800-1000 pts" oninput="autoSave()">
+            </div>
+          </div>
+          <div class="field">
+            <label>Avantages à activer dès l'embarquement</label>
+            <input type="text" id="f_vc_avantages" placeholder="Check-in prioritaire, réductions futures..." oninput="autoSave()">
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <span class="card-header-icon">📝</span>
+          <h3>Conseils personnalisés</h3>
+        </div>
+        <div class="card-body">
+          <textarea id="f_conseils_perso" rows="4" placeholder="Conseils spécifiques selon le profil du client (mal de mer → Nautamine, allergies → contacter MSC avant, etc.)" oninput="autoSave()"></textarea>
+        </div>
+      </div>
+
+      <!-- Check-list 20 pièges -->
+      <div class="card">
+        <div class="card-header">
+          <span class="card-header-icon">⚠️</span>
+          <h3>Check-list — 20 pièges à vérifier avant de raccrocher</h3>
+          <span class="card-header-badge" id="checklist-progress-badge">0 / 20</span>
+        </div>
+        <div class="card-body" id="checklist-container">
+          <!-- généré en JS -->
+        </div>
+      </div>
+
+      <div class="phase-nav-bottom">
+        <button class="btn-prev" onclick="goPhase(2)">← Recommandation</button>
+        <button class="btn-next gold" onclick="goPhase(4)">Finaliser & Exporter ✓</button>
+      </div>
+    </div>
+
+    <!-- ═══ PHASE 4 : CLÔTURE & EXPORT ═══ -->
+    <div class="phase-section" id="phase4">
+      <div class="phase-header">
+        <div class="phase-header-icon">📋</div>
+        <div class="phase-header-info">
+          <h2>Clôture & Export</h2>
+          <p>Résumé final — à copier pour la fiche récap</p>
+        </div>
+      </div>
+
+      <div class="alert-inline gold">
+        💡 <span><b>Phrase de clôture :</b> "Est-ce que tout est clair pour vous ? Vous recevrez la fiche récap par email dans les 24h avec toutes les actions dans l'ordre."</span>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <span class="card-header-icon">⭐</span>
+          <h3>Évaluation de la consultation</h3>
+        </div>
+        <div class="card-body">
+          <div class="confidence-score">
+            <div class="confidence-label">Niveau de confiance client</div>
+            <div class="confidence-dots" id="conf-dots">
+              <div class="confidence-dot" onclick="setConfidence(1)"></div>
+              <div class="confidence-dot" onclick="setConfidence(2)"></div>
+              <div class="confidence-dot" onclick="setConfidence(3)"></div>
+              <div class="confidence-dot" onclick="setConfidence(4)"></div>
+              <div class="confidence-dot" onclick="setConfidence(5)"></div>
+            </div>
+            <div class="confidence-value" id="conf-value">—</div>
+            <div style="font-size:11px;color:var(--grey-dark)">/ 5</div>
+          </div>
+          <div class="field">
+            <label>Retour immédiat du client</label>
+            <textarea id="f_retour_client" rows="2" placeholder="Ce que le client a dit à la fin de l'appel..." oninput="autoSave()"></textarea>
+          </div>
+          <div class="field">
+            <label>Prochaine étape convenue</label>
+            <select id="f_next_step" onchange="autoSave()">
+              <option value="">— Sélectionner —</option>
+              <option>Client va réserver seul</option>
+              <option>Client rappelle après vérification disponibilités</option>
+              <option>Suivi email dans 48h</option>
+              <option>Autre consultation planifiée</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="phase-nav-bottom">
+        <button class="btn-prev" onclick="goPhase(3)">← Plan d'action</button>
+        <button class="btn-next gold" onclick="generateAndCopy()">📋 Générer & Copier le résumé</button>
+      </div>
+    </div>
+
+  </div><!-- /main -->
+
+  <!-- SIDEBAR DROITE -->
+  <div class="sidebar-right">
+
+    <div class="sr-section">
+      <div class="sr-title">
+        <span>📋 Résumé à copier</span>
+        <button onclick="generateExport()" style="background:none;border:none;color:var(--gold);font-size:11px;cursor:pointer;font-family:'DM Sans',sans-serif;font-weight:600;">↻ Actualiser</button>
+      </div>
+      <div id="export-output">Remplissez le formulaire pour générer le résumé...</div>
+      <button class="btn-copy" id="copy-btn" onclick="copyExport()">
+        <span>📋</span> Copier tout
+      </button>
+    </div>
+
+    <div class="sr-section" style="flex:1">
+      <div class="sr-title">
+        <span>🕐 Historique</span>
+        <span id="history-count" style="font-size:10px;background:var(--navy);color:var(--gold);padding:1px 6px;border-radius:3px">0</span>
+      </div>
+      <div id="history-list">
+        <div class="empty-history">Aucune consultation sauvegardée</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- MODALS ALERTES -->
+<div class="modal-overlay" id="modal-overlay" onclick="closeModal(event)">
+  <div class="modal" id="modal-content">
+    <div class="modal-icon" id="modal-icon"></div>
+    <div class="modal-title" id="modal-title"></div>
+    <div class="modal-text" id="modal-text"></div>
+    <button class="modal-close" onclick="closeModal()">Compris ✓</button>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+// ════════════════════════════════════════════════════════════════
+// ÉTAT & DONNÉES
+// ════════════════════════════════════════════════════════════════
+let currentPhase = 0;
+let timerInterval = null;
+let timerSeconds = 0;
+let timerRunning = false;
+let consultations = JSON.parse(localStorage.getItem('msc_consultations') || '[]');
+let currentId = null;
+let confidenceLevel = 0;
+let escaleCount = 0;
+let actionCount = 0;
+
+const PHASE_TIMES = [300, 900, 1200, 600, 600]; // secondes par phase
+const PHASE_NAMES = ["Accueil & Profil", "Diagnostic", "Recommandation", "Plan d'action", "Clôture"];
+const PHASE_WARNINGS = [240, 840, 1140, 540, 540];
+const PHASE_DANGERS  = [300, 1020, 1380, 660, 660];
+
+// ════════════════════════════════════════════════════════════════
+// TIMER
+// ════════════════════════════════════════════════════════════════
+function toggleTimer() {
+  if (timerRunning) {
+    clearInterval(timerInterval);
+    timerRunning = false;
+    showToast('⏸ Chrono mis en pause');
+  } else {
+    timerInterval = setInterval(() => {
+      timerSeconds++;
+      updateTimerDisplay();
+    }, 1000);
+    timerRunning = true;
+    showToast('▶ Chrono démarré');
+  }
+}
+
+function resetTimer() {
+  clearInterval(timerInterval);
+  timerRunning = false;
+  timerSeconds = 0;
+  updateTimerDisplay();
+}
+
+function updateTimerDisplay() {
+  const m = Math.floor(timerSeconds / 60);
+  const s = timerSeconds % 60;
+  const el = document.getElementById('timer-display');
+  el.textContent = `${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+  el.className = '';
+  if (timerSeconds >= PHASE_DANGERS[currentPhase]) el.className = 'danger';
+  else if (timerSeconds >= PHASE_WARNINGS[currentPhase]) el.className = 'warning';
+}
+
+// ════════════════════════════════════════════════════════════════
+// NAVIGATION PHASES
+// ════════════════════════════════════════════════════════════════
+function goPhase(n) {
+  // Marquer l'ancienne phase comme done
+  document.getElementById(`nav${currentPhase}`).classList.remove('active');
+  if (n > currentPhase) {
+    document.getElementById(`nav${currentPhase}`).classList.add('done');
+  }
+  document.getElementById(`phase${currentPhase}`).classList.remove('active');
+
+  currentPhase = n;
+  document.getElementById(`nav${n}`).classList.add('active');
+  document.getElementById(`nav${n}`).classList.remove('done');
+  document.getElementById(`phase${n}`).classList.add('active');
+
+  // Reset timer pour la phase
+  resetTimer();
+  toggleTimer();
+
+  updateProgressBar();
+  generateExport();
+
+  // Phase label
+  document.getElementById('timer-phase-label').textContent = `Phase ${n+1}: ${PHASE_NAMES[n]}`;
+  document.querySelector('.main').scrollTop = 0;
+}
+
+function updateProgressBar() {
+  for (let i = 0; i < 5; i++) {
+    const el = document.getElementById(`ps${i}`);
+    el.className = 'progress-step';
+    if (i < currentPhase) el.classList.add('done');
+    else if (i === currentPhase) el.classList.add('active');
+  }
+}
+
+// ════════════════════════════════════════════════════════════════
+// CHECKS & ALERTES AUTOMATIQUES
+// ════════════════════════════════════════════════════════════════
+function checkVoyagers() {
+  const val = document.getElementById('f_voyagers').value;
+  document.getElementById('voyagers-alert').style.display =
+    val === 'Non inscrit(e)' ? 'flex' : 'none';
+  autoSave();
+}
+
+function checkPeriode() {
+  const val = document.getElementById('f_periode').value;
+  document.getElementById('periode-alert').style.display =
+    (val === 'Juillet–Août') ? 'flex' : 'none';
+  autoSave();
+}
+
+function checkFreins() {
+  const container = document.getElementById('frein-alerts');
+  container.innerHTML = '';
+  const checked = document.querySelectorAll('#cg_freins .check-item.checked');
+  let hasMerMer = false, hasClaustro = false;
+
+  checked.forEach(item => {
+    const val = item.getAttribute('data-val') || '';
+    if (val === 'maldemer') hasMerMer = true;
+    if (val === 'claustro') hasClaustro = true;
+  });
+
+  if (hasMerMer) {
+    container.innerHTML += `<div class="alert-inline red">🌊 <span><b>Mal de mer détecté !</b> Cabine extérieure hublot minimum, milieu navire ponts 5-7. JAMAIS cabine intérieure. Conseiller Nautamine préventif.</span></div>`;
+  }
+  if (hasClaustro) {
+    container.innerHTML += `<div class="alert-inline red">😰 <span><b>Claustrophobie détectée !</b> Hublot ou balcon obligatoire. Ne jamais minimiser : "ah vous verrez c'est pas si petit" est à bannir.</span></div>`;
+  }
+
+  // Propager vers recommandation cabine
+  updateCabineRules(hasMerMer, hasClaustro);
+  autoSave();
+}
+
+let _malMer = false, _claustro = false;
+
+function updateCabineRules(malMer, claustro) {
+  _malMer = malMer;
+  _claustro = claustro;
+  const alertDiv = document.getElementById('cabine-rules-alert');
+  const badge = document.getElementById('cabine-alert-badge');
+  alertDiv.innerHTML = '';
+  let count = 0;
+
+  if (malMer) {
+    alertDiv.innerHTML += `<div class="alert-inline red" style="margin-bottom:6px">🌊 <span><b>Mal de mer :</b> Catégorie MINIMUM extérieure hublot. Position milieu navire obligatoire.</span></div>`;
+    count++;
+  }
+  if (claustro) {
+    alertDiv.innerHTML += `<div class="alert-inline red" style="margin-bottom:6px">😰 <span><b>Claustrophobie :</b> Cabine intérieure à exclure absolument. Proposer hublot ou balcon.</span></div>`;
+    count++;
+  }
+
+  if (count > 0) {
+    alertDiv.style.display = 'block';
+    badge.style.display = 'inline-flex';
+  } else {
+    alertDiv.style.display = 'none';
+    badge.style.display = 'none';
+  }
+}
+
+function checkCabine() {
+  const cat = document.getElementById('f_cabine_cat').value;
+  if ((cat === 'Intérieure') && (_malMer || _claustro)) {
+    showModal(_malMer ? 'mal-mer' : 'claustro');
+  }
+  autoSave();
+}
+
+function checkForfaitBoissons() {
+  const val = parseInt(document.getElementById('b_boissons').value) || 0;
+  document.getElementById('forfait-alert').style.display = val > 0 ? 'flex' : 'none';
+}
+
+// ════════════════════════════════════════════════════════════════
+// ESCALES DYNAMIQUES
+// ════════════════════════════════════════════════════════════════
+function addEscale(port='', type='', activite='', cout='') {
+  escaleCount++;
+  const id = escaleCount;
+  const div = document.createElement('div');
+  div.id = `escale-${id}`;
+  div.style.cssText = 'background:var(--off);border:1px solid var(--grey);border-radius:8px;padding:10px;margin-bottom:8px';
+  div.innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+      <span style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.5px;color:var(--navy)">Escale ${id}</span>
+      <button onclick="document.getElementById('escale-${id}').remove();autoSave()" style="background:none;border:none;color:var(--grey-mid);cursor:pointer;font-size:16px;line-height:1" title="Supprimer">×</button>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+      <div class="field">
+        <label>Port</label>
+        <input type="text" id="esc_port_${id}" placeholder="Athènes (Pirée)" value="${port}" oninput="autoSave()">
+      </div>
+      <div class="field">
+        <label>Type</label>
+        <select id="esc_type_${id}" onchange="autoSave()">
+          <option value="">— MSC ou Indép. —</option>
+          <option ${type==='Excursion MSC'?'selected':''}>Excursion MSC</option>
+          <option ${type==='Indépendant'?'selected':''}>Indépendant</option>
+          <option ${type==='Libre — à pied'?'selected':''}>Libre — à pied</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Activité recommandée</label>
+        <input type="text" id="esc_act_${id}" placeholder="Visite libre + métro" value="${activite}" oninput="autoSave()">
+      </div>
+      <div class="field">
+        <label>Coût estimé</label>
+        <input type="text" id="esc_cout_${id}" placeholder="~10 €/pers" value="${cout}" oninput="autoSave()">
+      </div>
+    </div>`;
+  document.getElementById('escales-list').appendChild(div);
+}
+
+// ════════════════════════════════════════════════════════════════
+// ACTIONS DYNAMIQUES
+// ════════════════════════════════════════════════════════════════
+const DEFAULT_ACTIONS = [
+  "S'inscrire au Voyagers Club MSC ce soir (msc.com) — avant toute réservation",
+  "Vérifier les disponibilités aux dates recommandées",
+  "Souscrire l'assurance voyage (annulation + rapatriement)",
+  "Télécharger l'app MSC for Me dès la réservation confirmée",
+  "Pré-réserver excursions et restaurants dès J-60",
+];
+
+function initActions() {
+  DEFAULT_ACTIONS.forEach(a => addAction(a));
+}
+
+function addAction(text='') {
+  actionCount++;
+  const id = actionCount;
+  const div = document.createElement('div');
+  div.id = `action-${id}`;
+  div.style.cssText = 'display:flex;gap:8px;align-items:center;margin-bottom:6px';
+  div.innerHTML = `
+    <span style="width:20px;height:20px;background:var(--gold);color:var(--navy);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex-shrink:0">${id}</span>
+    <input type="text" id="act_${id}" value="${text}" placeholder="Action à donner au client..." style="flex:1;font-size:12.5px" oninput="autoSave()">
+    <button onclick="document.getElementById('action-${id}').remove();autoSave()" style="background:none;border:none;color:var(--grey-mid);cursor:pointer;font-size:16px;line-height:1">×</button>`;
+  document.getElementById('actions-list').appendChild(div);
+}
+
+// ════════════════════════════════════════════════════════════════
+// CHECK-LIST 20 PIÈGES
+// ════════════════════════════════════════════════════════════════
+const PIEGES = [
+  ["CABINE","Recommander intérieure sans demander si sensible au mal de mer / claustrophobie"],
+  ["CABINE","Choisir cabine avant/arrière pour client sensible au mouvement"],
+  ["CABINE","Oublier de préciser la position milieu navire"],
+  ["BUDGET","Recommander forfait boissons sans demander les habitudes de consommation"],
+  ["BUDGET","Ne pas intégrer les pourboires automatiques dans le budget"],
+  ["BUDGET","Oublier le coût des excursions dans le budget total"],
+  ["BUDGET","Donner un prix sans préciser €/pers ou €/groupe"],
+  ["NAVIRE","Recommander navire 4000+ passagers à un primo-croisiériste anxieux"],
+  ["NAVIRE","Ne pas vérifier que le navire dessert l'itinéraire aux dates souhaitées"],
+  ["PÉRIODE","Pas mentionné que juillet-août = +30-50% et ports bondés"],
+  ["PÉRIODE","Recommander Europe du Nord en hiver sans parler du froid/mer agitée"],
+  ["VOYAGERS","Oublié de mentionner l'inscription Voyagers Club avant réservation"],
+  ["VOYAGERS","Promis des avantages précis sans vérifier la page officielle MSC"],
+  ["EXCURSIONS","Recommandé excursion MSC par défaut sans évaluer l'indépendant"],
+  ["EXCURSIONS","Pas mentionné que les excursions populaires se remplissent vite"],
+  ["SANTÉ","Pas demandé contraintes alimentaires, mobilité réduite, allergies"],
+  ["SANTÉ","Oublié de conseiller médicament anti-nausée pour zones agitées"],
+  ["DOCUMENTS","Pas vérifié si visa requis pour certains ports selon nationalité"],
+  ["LOGISTIQUE","Pas mentionné l'app MSC for Me — télécharger avant embarquement"],
+  ["LOGISTIQUE","Pas précisé heure limite de retour à bord pour excursions indépendantes"],
+];
+
+const CAT_COLORS = {
+  CABINE:'red', BUDGET:'orange', NAVIRE:'blue',
+  PÉRIODE:'gold', VOYAGERS:'gold', EXCURSIONS:'green',
+  SANTÉ:'red', DOCUMENTS:'blue', LOGISTIQUE:'navy'
+};
+
+function initChecklist() {
+  const container = document.getElementById('checklist-container');
+  PIEGES.forEach(([cat, text], i) => {
+    const div = document.createElement('div');
+    div.className = 'checklist-item';
+    div.id = `piege-${i}`;
+    div.onclick = () => togglePiege(i);
+    div.innerHTML = `
+      <div class="checklist-checkbox" id="piege-cb-${i}"></div>
+      <div class="checklist-text">
+        <div class="checklist-cat">${cat}</div>
+        ${text}
+      </div>`;
+    container.appendChild(div);
+  });
+  updateChecklistBadge();
+}
+
+function togglePiege(i) {
+  const item = document.getElementById(`piege-${i}`);
+  item.classList.toggle('done');
+  updateChecklistBadge();
+}
+
+function updateChecklistBadge() {
+  const done = document.querySelectorAll('.checklist-item.done').length;
+  document.getElementById('checklist-progress-badge').textContent = `${done} / 20`;
+  if (done === 20) {
+    document.getElementById('checklist-progress-badge').style.background = 'rgba(46,125,82,0.3)';
+    document.getElementById('checklist-progress-badge').style.color = '#1A4A30';
+    showToast('✅ Check-list complète ! Vous pouvez raccrocher.');
+  }
+}
+
+// ════════════════════════════════════════════════════════════════
+// BUDGET CALCULATEUR
+// ════════════════════════════════════════════════════════════════
+function calcBudget() {
+  const billet = parseFloat(document.getElementById('b_billet').value) || 0;
+  const boissons = parseFloat(document.getElementById('b_boissons').value) || 0;
+  const nuits = getNuits();
+  const wifi = parseFloat(document.getElementById('b_wifi').value) || 0;
+  const pourboires = parseFloat(document.getElementById('b_pourboires').value) || 0;
+  const excursions = parseFloat(document.getElementById('b_excursions').value) || 0;
+  const restau = parseFloat(document.getElementById('b_restau').value) || 0;
+  const spa = parseFloat(document.getElementById('b_spa').value) || 0;
+  const divers = parseFloat(document.getElementById('b_divers').value) || 0;
+  const nbPers = parseFloat(document.getElementById('b_nb_pers').value) || 1;
+
+  const forfaitBoissonsTotal = boissons * nuits;
+  const totalPP = billet + forfaitBoissonsTotal + wifi + pourboires + (excursions/nbPers) + (restau/nbPers) + (spa/nbPers) + (divers/nbPers);
+  const totalGroupe = totalPP * nbPers;
+
+  document.getElementById('budget-total-pp').textContent = totalPP > 0 ? `${Math.round(totalPP)} €` : '— €';
+  document.getElementById('budget-total-groupe').textContent = totalGroupe > 0 ? `${Math.round(totalGroupe)} €` : '— €';
+  autoSave();
+}
+
+function getNuits() {
+  const duree = document.getElementById('f_duree')?.value || '';
+  if (duree.includes('3–5')) return 4;
+  if (duree.includes('7')) return 7;
+  if (duree.includes('10–14')) return 11;
+  return 7;
+}
+
+// ════════════════════════════════════════════════════════════════
+// CONFIANCE
+// ════════════════════════════════════════════════════════════════
+function setConfidence(n) {
+  confidenceLevel = n;
+  const dots = document.querySelectorAll('.confidence-dot');
+  dots.forEach((d, i) => d.classList.toggle('filled', i < n));
+  const labels = ['','Très inquiet','Hésitant','Intéressé','Confiant','Très enthousiaste'];
+  document.getElementById('conf-value').textContent = n;
+  autoSave();
+}
+
+// ════════════════════════════════════════════════════════════════
+// MODALS
+// ════════════════════════════════════════════════════════════════
+const MODALS = {
+  'mal-mer': {
+    icon: '🌊', isOrange: false,
+    title: 'Mal de Mer — Règle Absolue',
+    text: 'JAMAIS de cabine intérieure pour un client sensible au mal de mer.\n\nCabine extérieure hublot minimum, milieu navire ponts 5-7. Les cabines avant/arrière aggravent les mouvements.\n\nConseiller Nautamine ou Mercalm à prendre 1h avant l\'embarquement.'
+  },
+  'claustro': {
+    icon: '😰', isOrange: false,
+    title: 'Claustrophobie — Règle Absolue',
+    text: 'Cabine intérieure = 14-16 m² sans fenêtre ni lumière naturelle.\n\nExtérieure hublot minimum. Balcon idéal pour l\'accès à l\'air frais.\n\nNe JAMAIS minimiser : bannir "vous verrez c\'est pas si petit".'
+  },
+  'forfait': {
+    icon: '🍹', isOrange: true,
+    title: 'Forfait Boissons — Calculer d\'abord',
+    text: 'Le forfait Easy (~35 €/nuit) ne se rentabilise qu\'à partir de 3-4 consommations/jour.\n\nSi le client boit peu : eau + jus + café inclus suffisent. Économie potentielle : 200-400 €.\n\nToujours demander les habitudes avant de recommander.'
+  },
+  'voyagers': {
+    icon: '💎', isOrange: true,
+    title: 'Voyagers Club — Avant la Réservation',
+    text: 'Les points de la croisière sont DÉFINITIVEMENT perdus si le numéro de membre n\'est pas renseigné au moment de la réservation.\n\nL\'inscription post-réservation ne récupère pas les points.\n\nInscription gratuite sur msc.com — 3 minutes.'
+  }
+};
+
+function showModal(key) {
+  const m = MODALS[key];
+  document.getElementById('modal-icon').textContent = m.icon;
+  document.getElementById('modal-title').textContent = m.title;
+  document.getElementById('modal-text').textContent = m.text;
+  const mc = document.getElementById('modal-content');
+  mc.className = m.isOrange ? 'modal orange-modal' : 'modal';
+  document.getElementById('modal-overlay').classList.add('open');
+}
+
+function closeModal(e) {
+  if (!e || e.target === document.getElementById('modal-overlay')) {
+    document.getElementById('modal-overlay').classList.remove('open');
+  }
+}
+
+// ════════════════════════════════════════════════════════════════
+// EXPORT TEXTE
+// ════════════════════════════════════════════════════════════════
+function generateExport() {
+  const g = id => (document.getElementById(id)?.value || '').trim();
+  const lines = [];
+
+  lines.push('═══════════════════════════════════════');
+  lines.push('  CONSULTATION CROISIÈRE MSC');
+  lines.push('  Life Cruise Destiny — Cyrille Déliot');
+  lines.push('═══════════════════════════════════════');
+  lines.push('');
+
+  // Profil
+  const prenom = g('f_prenom');
+  lines.push(`📅 Date : ${g('f_date') || new Date().toLocaleDateString('fr-FR')}`);
+  lines.push(`👤 Client : ${prenom || '—'}`);
+  if (g('f_email')) lines.push(`📧 Email : ${g('f_email')}`);
+  lines.push(`👥 Groupe : ${g('f_groupe') || '—'}${g('f_nb_pers') ? ' · '+g('f_nb_pers')+' pers.' : ''}${g('f_groupe_detail') ? ' ('+g('f_groupe_detail')+')' : ''}`);
+  lines.push(`🎯 Expérience : ${g('f_experience') || '—'}`);
+  lines.push(`💎 Voyagers Club : ${g('f_voyagers') || '—'}`);
+  lines.push('');
+
+  // Projet
+  lines.push('─── PROJET ───────────────────────────');
+  lines.push(`🗺️  Destination : ${g('f_destination') || '—'}`);
+  lines.push(`📅 Période : ${g('f_periode') || '—'}`);
+  lines.push(`⏱️  Durée : ${g('f_duree') || '—'}`);
+  lines.push(`💰 Budget global : ${g('f_budget_global') || '—'}`);
+  // Priorités cochées
+  const prioritesText = Array.from(document.querySelectorAll('#cg_priorites .check-item.checked'))
+    .map(el => el.textContent.replace(/^\s*/, '').trim()).join(', ');
+  if (prioritesText) lines.push(`⭐ Priorités : ${prioritesText}`);
+  // Freins cochés
+  const freinsText = Array.from(document.querySelectorAll('#cg_freins .check-item.checked'))
+    .map(el => el.textContent.replace(/^\s*/, '').trim()).join(', ');
+  if (freinsText) lines.push(`⚠️  Freins : ${freinsText}`);
+  if (g('f_notes_diag')) lines.push(`📝 Notes : ${g('f_notes_diag')}`);
+  lines.push('');
+
+  // Recommandation
+  lines.push('─── RECOMMANDATION ───────────────────');
+  lines.push(`🚢 Navire : ${g('f_navire') || '—'}`);
+  lines.push(`⚓ Port embarquement : ${g('f_port_emb') || '—'}`);
+  lines.push(`🗺️  Itinéraire : ${g('f_itineraire') || '—'}`);
+  lines.push(`📅 Dates : ${g('f_dates') || '—'}`);
+  if (g('f_navire_alt')) lines.push(`🔄 Alternative : ${g('f_navire_alt')}`);
+  lines.push('');
+
+  // Cabine
+  lines.push('─── CABINE ───────────────────────────');
+  lines.push(`🛏️  Catégorie : ${g('f_cabine_cat') || '—'}`);
+  lines.push(`📍 Position : ${g('f_cabine_pos') || '—'} · ${g('f_cabine_pont') || '—'}`);
+  if (g('f_cabine_justif')) lines.push(`💡 Justification : ${g('f_cabine_justif')}`);
+  if (g('f_cabine_eviter')) lines.push(`⚠️  Éviter : ${g('f_cabine_eviter')}`);
+  lines.push('');
+
+  // Escales
+  const escaleItems = document.querySelectorAll('[id^="escale-"]');
+  if (escaleItems.length > 0) {
+    lines.push('─── ESCALES ──────────────────────────');
+    escaleItems.forEach((el, i) => {
+      const n = el.id.split('-')[1];
+      const port = (document.getElementById(`esc_port_${n}`)?.value || '').trim();
+      const type = (document.getElementById(`esc_type_${n}`)?.value || '').trim();
+      const act  = (document.getElementById(`esc_act_${n}`)?.value || '').trim();
+      const cout = (document.getElementById(`esc_cout_${n}`)?.value || '').trim();
+      if (port) lines.push(`${i+1}. ${port} → ${type || '?'} : ${act || '—'}${cout ? ' ('+cout+')' : ''}`);
+    });
+    lines.push('');
+  }
+
+  // Budget
+  const totalPP = document.getElementById('budget-total-pp')?.textContent;
+  const totalGrp = document.getElementById('budget-total-groupe')?.textContent;
+  if (totalPP && totalPP !== '— €') {
+    lines.push('─── BUDGET ───────────────────────────');
+    lines.push(`💰 Total estimé / pers. : ${totalPP}`);
+    lines.push(`💰 Total groupe : ${totalGrp}`);
+    lines.push('');
+  }
+
+  // Actions
+  const actionItems = document.querySelectorAll('[id^="act_"]');
+  if (actionItems.length > 0) {
+    lines.push('─── PLAN D\'ACTION ────────────────────');
+    actionItems.forEach((el, i) => {
+      const val = el.value.trim();
+      if (val) lines.push(`${i+1}. ${val}`);
+    });
+    lines.push('');
+  }
+
+  // Voyagers
+  if (g('f_vc_statut_apres') || g('f_vc_points')) {
+    lines.push('─── VOYAGERS CLUB ────────────────────');
+    if (g('f_vc_statut_apres')) lines.push(`💎 Statut accessible : ${g('f_vc_statut_apres')}`);
+    if (g('f_vc_points')) lines.push(`⭐ Points estimés : ${g('f_vc_points')}`);
+    if (g('f_vc_avantages')) lines.push(`✅ Avantages : ${g('f_vc_avantages')}`);
+    lines.push('');
+  }
+
+  // Conseils
+  if (g('f_conseils_perso')) {
+    lines.push('─── CONSEILS PERSONNALISÉS ───────────');
+    lines.push(g('f_conseils_perso'));
+    lines.push('');
+  }
+
+  // Retour client
+  if (confidenceLevel > 0 || g('f_retour_client')) {
+    lines.push('─── CLÔTURE ──────────────────────────');
+    if (confidenceLevel > 0) {
+      const labels = ['','Très inquiet','Hésitant','Intéressé','Confiant','Très enthousiaste'];
+      lines.push(`⭐ Confiance client : ${confidenceLevel}/5 (${labels[confidenceLevel]})`);
+    }
+    if (g('f_retour_client')) lines.push(`💬 Retour : ${g('f_retour_client')}`);
+    if (g('f_next_step')) lines.push(`➡️  Prochaine étape : ${g('f_next_step')}`);
+    lines.push('');
+  }
+
+  lines.push('═══════════════════════════════════════');
+
+  const output = lines.join('\n');
+  document.getElementById('export-output').textContent = output;
+  return output;
+}
+
+function copyExport() {
+  const text = generateExport();
+  navigator.clipboard.writeText(text).then(() => {
+    const btn = document.getElementById('copy-btn');
+    btn.classList.add('copied');
+    btn.innerHTML = '<span>✓</span> Copié !';
+    setTimeout(() => {
+      btn.classList.remove('copied');
+      btn.innerHTML = '<span>📋</span> Copier tout';
+    }, 2500);
+    showToast('✅ Résumé copié dans le presse-papiers !');
+  });
+}
+
+function generateAndCopy() {
+  generateExport();
+  copyExport();
+}
+
+// ════════════════════════════════════════════════════════════════
+// SAUVEGARDE AUTOMATIQUE LOCALSTORAGE
+// ════════════════════════════════════════════════════════════════
+function autoSave() {
+  const data = collectData();
+  if (!currentId) currentId = Date.now().toString();
+
+  const idx = consultations.findIndex(c => c.id === currentId);
+  const entry = { id: currentId, data, date: new Date().toLocaleDateString('fr-FR'), prenom: data.f_prenom || 'Sans nom' };
+
+  if (idx >= 0) consultations[idx] = entry;
+  else consultations.unshift(entry);
+
+  if (consultations.length > 50) consultations = consultations.slice(0, 50);
+  localStorage.setItem('msc_consultations', JSON.stringify(consultations));
+  renderHistory();
+  generateExport();
+}
+
+function collectData() {
+  const data = {};
+  // Tous les inputs/selects/textareas avec id
+  document.querySelectorAll('input[id], select[id], textarea[id]').forEach(el => {
+    data[el.id] = el.value;
+  });
+  // Check items
+  const freins = [];
+  document.querySelectorAll('#cg_freins .check-item.checked').forEach(el => {
+    // textContent inclut le check-dot vide, on prend le dernier textNode
+    const txt = el.textContent.replace(/^\s*/, '').trim();
+    freins.push(txt);
+  });
+  data._freins = freins;
+  const priorites = [];
+  document.querySelectorAll('#cg_priorites .check-item.checked').forEach(el => {
+    priorites.push(el.textContent.replace(/^\s*/, '').trim());
+  });
+  data._priorites = priorites;
+  // Escales
+  data._escales = [];
+  document.querySelectorAll('[id^="escale-"]').forEach(el => {
+    const n = el.id.split('-')[1];
+    data._escales.push({
+      port: document.getElementById(`esc_port_${n}`)?.value||'',
+      type: document.getElementById(`esc_type_${n}`)?.value||'',
+      act:  document.getElementById(`esc_act_${n}`)?.value||'',
+      cout: document.getElementById(`esc_cout_${n}`)?.value||'',
+    });
+  });
+  // Actions
+  data._actions = [];
+  document.querySelectorAll('[id^="act_"]').forEach(el => data._actions.push(el.value));
+  // Confidence
+  data._confidence = confidenceLevel;
+  return data;
+}
+
+function loadConsultation(id) {
+  const entry = consultations.find(c => c.id === id);
+  if (!entry) return;
+
+  currentId = id;
+  const data = entry.data;
+
+  // Remplir les champs
+  Object.keys(data).forEach(key => {
+    if (key.startsWith('_')) return;
+    const el = document.getElementById(key);
+    if (el) el.value = data[key];
+  });
+
+  // Checks
+  if (data._freins) {
+    document.querySelectorAll('#cg_freins .check-item').forEach(el => {
+      const txt = el.textContent.replace(/^\s*/, '').trim();
+      if (data._freins.includes(txt)) el.classList.add('checked');
+    });
+  }
+  if (data._priorites) {
+    document.querySelectorAll('#cg_priorites .check-item').forEach(el => {
+      const txt = el.textContent.replace(/^\s*/, '').trim();
+      if (data._priorites.includes(txt)) el.classList.add('checked');
+    });
+  }
+
+  // Escales
+  document.getElementById('escales-list').innerHTML = '';
+  escaleCount = 0;
+  if (data._escales) data._escales.forEach(e => addEscale(e.port,e.type,e.act,e.cout));
+
+  // Actions
+  document.getElementById('actions-list').innerHTML = '';
+  actionCount = 0;
+  if (data._actions && data._actions.length) data._actions.forEach(a => addAction(a));
+  else initActions();
+
+  // Confiance
+  if (data._confidence) setConfidence(data._confidence);
+
+  checkVoyagers();
+  checkFreins();
+  checkCabine();
+  calcBudget();
+  generateExport();
+  renderHistory();
+  showToast(`📂 Consultation de ${entry.prenom} chargée`);
+}
+
+// ════════════════════════════════════════════════════════════════
+// HISTORIQUE
+// ════════════════════════════════════════════════════════════════
+function renderHistory() {
+  const container = document.getElementById('history-list');
+  document.getElementById('history-count').textContent = consultations.length;
+
+  if (consultations.length === 0) {
+    container.innerHTML = '<div class="empty-history">Aucune consultation sauvegardée</div>';
+    return;
+  }
+
+  container.innerHTML = '';
+  consultations.forEach(c => {
+    const div = document.createElement('div');
+    div.className = `history-item${c.id === currentId ? ' active-history' : ''}`;
+    div.innerHTML = `
+      <div class="history-dot"></div>
+      <div class="history-info" onclick="loadConsultation('${c.id}')">
+        <div class="history-name">${c.prenom}</div>
+        <div class="history-date">${c.date}</div>
+      </div>
+      <button class="history-del" onclick="deleteConsultation('${c.id}')" title="Supprimer">×</button>`;
+    container.appendChild(div);
+  });
+}
+
+function deleteConsultation(id) {
+  if (!confirm('Supprimer cette consultation ?')) return;
+  consultations = consultations.filter(c => c.id !== id);
+  localStorage.setItem('msc_consultations', JSON.stringify(consultations));
+  if (id === currentId) newConsultation();
+  else renderHistory();
+  showToast('🗑 Consultation supprimée');
+}
+
+// ════════════════════════════════════════════════════════════════
+// NOUVELLE CONSULTATION
+// ════════════════════════════════════════════════════════════════
+function newConsultation() {
+  if (currentId && document.getElementById('f_prenom')?.value) {
+    if (!confirm('Commencer une nouvelle consultation ? Les données en cours sont sauvegardées.')) return;
+  }
+
+  currentId = null;
+  confidenceLevel = 0;
+
+  // Reset tous les champs
+  document.querySelectorAll('input[id]:not([type=number]), select[id], textarea[id]').forEach(el => el.value = '');
+  document.querySelectorAll('input[type=number]').forEach(el => el.value = '');
+  document.querySelectorAll('.check-item').forEach(el => el.classList.remove('checked'));
+  document.querySelectorAll('.confidence-dot').forEach(d => d.classList.remove('filled'));
+  document.getElementById('conf-value').textContent = '—';
+  document.getElementById('voyagers-alert').style.display = 'none';
+  document.getElementById('periode-alert').style.display = 'none';
+  document.getElementById('frein-alerts').innerHTML = '';
+  document.getElementById('cabine-rules-alert').innerHTML = '';
+  document.getElementById('cabine-alert-badge').style.display = 'none';
+  document.getElementById('forfait-alert').style.display = 'none';
+  document.getElementById('budget-total-pp').textContent = '— €';
+  document.getElementById('budget-total-groupe').textContent = '— €';
+  document.getElementById('b_nb_pers').value = '2';
+
+  // Escales et actions
+  document.getElementById('escales-list').innerHTML = '';
+  escaleCount = 0;
+  document.getElementById('actions-list').innerHTML = '';
+  actionCount = 0;
+  initActions();
+
+  // Check-list reset
+  document.querySelectorAll('.checklist-item').forEach(el => el.classList.remove('done'));
+  updateChecklistBadge();
+
+  // Date auto
+  document.getElementById('f_date').value = new Date().toLocaleDateString('fr-FR');
+
+  _malMer = false; _claustro = false;
+
+  goPhase(0);
+  resetTimer();
+  generateExport();
+  renderHistory();
+  showToast('✨ Nouvelle consultation démarrée');
+}
+
+// ════════════════════════════════════════════════════════════════
+// CHECKBOXES
+// ════════════════════════════════════════════════════════════════
+function toggleCheck(el) {
+  el.classList.toggle('checked');
+}
+
+// ════════════════════════════════════════════════════════════════
+// TOAST
+// ════════════════════════════════════════════════════════════════
+function showToast(msg) {
+  const toast = document.getElementById('toast');
+  toast.textContent = msg;
+  toast.classList.add('show');
+  setTimeout(() => toast.classList.remove('show'), 2800);
+}
+
+// ════════════════════════════════════════════════════════════════
+// INIT
+// ════════════════════════════════════════════════════════════════
+document.addEventListener('DOMContentLoaded', () => {
+  document.getElementById('f_date').value = new Date().toLocaleDateString('fr-FR');
+  initActions();
+  initChecklist();
+  renderHistory();
+  updateProgressBar();
+  document.getElementById('timer-phase-label').textContent = `Phase 1: ${PHASE_NAMES[0]}`;
+
+  // Sauvegarde auto toutes les 30s
+  setInterval(autoSave, 30000);
+
+  // Démarrer le timer automatiquement
+  setTimeout(() => {
+    toggleTimer();
+    showToast('▶ Chrono démarré — Bonne consultation !');
+  }, 500);
+});
+</script>
+</body>
+</html>
